@@ -2,8 +2,8 @@
 title: "Meet My Friend Who Lives on My VPS"
 seo_title: "Hermes Agent on a VPS: Setup, Personality, and Cron Jobs"
 date: 2026-05-10
-lastmod: 2026-10-18
-description: "Set up a Hermes Agent on a VPS: how Yanto replaced 1 GB of always-on Claude Code, plus the rules for giving an agent a personality and scheduled jobs."
+lastmod: 2026-12-03
+description: "Set up a Hermes Agent on a VPS: how Yanto replaced always-on Claude Code sessions, plus the rules for giving an agent a personality and scheduled jobs."
 tags: ["ai", "hermes-agent", "personal-assistant", "vps", "self-hosted", "telegram", "discord", "whatsapp"]
 toc: true
 numbered_headings: true
@@ -29,7 +29,7 @@ The box is a 4-core, 8 GB Debian VPS that already hosts Nextcloud, Marka (my boo
 
 {{< figure src="/images/meet-my-friend-who-lives-on-my-vps/hermes-landing.png" alt="Hermes Agent landing page from Nous Research, with the headline 'The agent that grows with you'" caption="The framework underneath everything in this post: Hermes Agent by Nous Research." >}}
 
-Hermes Agent by Nous Research is an open-source agent that runs as one always-on process. On my box it sits at about 300 MB, well under the gigabyte the two Claude sessions were holding, and it connects to Telegram, Discord, Slack, WhatsApp, Signal, Email, and more at once, all sharing one brain. It speaks MCP, loads skills from a folder (the same `~/.agents/skills/` my coding agents already share), runs as a system service, and has its own scheduler.
+Hermes Agent by Nous Research is an open-source agent that runs as one always-on process. On my box it started at about 300 MB, well under the gigabyte the two Claude sessions were holding. That did not last. When I measured it in December 2026, after twelve days of uptime, the process was at 1.7 GB resident, almost all of it heap rather than page cache. So the memory saving is gone, and I have not worked out yet what grows. It connects to Telegram, Discord, Slack, WhatsApp, Signal, Email, and more at once, all sharing one brain. It speaks MCP, loads skills from a folder (the same `~/.agents/skills/` my coding agents already share), runs as a system service, and has its own scheduler.
 
 Setup is two arrow-key wizards: one for the model provider (Nous Portal, Anthropic, GitHub Copilot, a local model, and so on), one for which chat apps to connect.
 
@@ -41,7 +41,7 @@ The whole pipeline:
 graph TD
     User["You / a guest"]
     User --> Platform["Telegram / Discord / WhatsApp"]
-    Platform --> Gateway["Hermes Gateway<br>allowlist gate, ~300 MB"]
+    Platform --> Gateway["Hermes Gateway<br>allowlist gate"]
     Gateway --> Hooks["Plugin hooks<br>(e.g. discord-context buffer)"]
     Hooks --> Persona["Persona layer<br>SOUL.md + USER.md + MEMORY.md"]
     Persona --> Agent["Agent loop<br>LLM + tool calling"]
@@ -153,12 +153,12 @@ So I wrote a small Hermes plugin, `discord-context`. It buffers the last 30 non-
 
 ```
 [recent channel context, for your awareness]
-[14:32] rama: udah lihat draft proposal nya?
-[14:33] praya: blm sih, lagi ngantor
-[14:35] rama: bisa minta yanto bantu summarize?
+[14:32] friend: udah lihat draft proposal nya?
+[14:33] me: blm sih, lagi ngantor
+[14:35] friend: bisa minta yanto bantu summarize?
 [end context]
 
-praya (mentioning you): to bantu summarize draft yang dia kirim
+me (mentioning you): to bantu summarize draft yang dia kirim
 ```
 
 The buffer lives in memory only and is lost on restart, on purpose. Group chat context should be short-lived, not stored. DMs skip it entirely. Writing this as a plugin instead of editing Hermes itself also means it survives Hermes updates.

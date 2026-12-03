@@ -4,7 +4,9 @@
   {{- $description = .Params.description | default (.Summary | plainify) | default $description -}}
 {{- end -}}
 {{- /* Thin or duplicate listings stay crawlable (so links keep flowing) but out of the index. */ -}}
-{{- $thin := or (and (eq .Kind "term") (lt (len .Pages) 2)) (eq .Kind "taxonomy") (strings.Contains (.Params.robots | default "") "noindex") -}}
+{{- $visible := 0 -}}
+{{- if eq .Kind "term" }}{{ range .Pages }}{{ if and (not (strings.Contains (.Params.robots | default "") "noindex")) (not .Params.password_hash) (ne .Section "private") }}{{ $visible = add $visible 1 }}{{ end }}{{ end }}{{ end -}}
+{{- $thin := or (and (eq .Kind "term") (lt $visible 2)) (eq .Kind "taxonomy") (strings.Contains (.Params.robots | default "") "noindex") -}}
 {{- if $isPrivate -}}
 <meta name="robots" content="noindex, nofollow, noimageindex">
 {{- else -}}

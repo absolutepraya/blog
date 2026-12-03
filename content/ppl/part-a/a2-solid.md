@@ -98,7 +98,7 @@ class RiskScoringStrategy(Protocol):
     """Interface for risk score calculation algorithms.
 
     Implement this protocol to add new scoring strategies (e.g., ML-based)
-    without touching RiskScoringService — satisfying OCP and DIP.
+    without touching RiskScoringService - satisfying OCP and DIP.
     """
 
     model_version: str
