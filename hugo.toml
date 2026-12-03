@@ -1,16 +1,21 @@
 baseURL = "https://blog.abhipraya.dev/"
-languageCode = "en-us"
+locale = "en-us"
 title = "Daffa Abhipraya"
 timeZone = "Asia/Jakarta"
 copyright = "© Daffa Abhipraya"
 
 [params]
   subtitle = "Thoughts on software, systems, and stuff"
-  description = "Thoughts on software, systems, and stuff"
+  description = "Hands-on write-ups by Daffa Abhipraya on running AI agents, self-hosting on a VPS, and developer workflows, with the scripts and setups included."
+  homeTitle = "Daffa Abhipraya | AI Agents, Self-Hosting, and Dev Tools"
   author = "Daffa Abhipraya"
   mainSections = ["posts"]
   showTagsOnHomepage = false
   showReadingProgress = false
+
+# Only tags are used. Dropping the default "category" taxonomy removes an empty /categories/ page.
+[taxonomies]
+  tag = "tags"
 
 [pagination]
   pagerSize = 10
@@ -60,6 +65,12 @@ weight = 2
   isPlainText = true
   notAlternative = true
 
+[outputFormats.LLMS]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
-  home = ["HTML", "RSS", "PortfolioFeed", "Markdown"]
+  home = ["HTML", "RSS", "PortfolioFeed", "Markdown", "LLMS"]
   page = ["HTML", "Markdown"]

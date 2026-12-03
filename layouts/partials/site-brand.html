@@ -1,0 +1,6 @@
+{{- /* Site wordmark. It is the h1 only on the home page; elsewhere the page title owns the single h1. */ -}}
+{{- if .IsHome -}}
+<h1 class="smallcap"><a class="site-title" href="/">~/abhipraya</a></h1>
+{{- else -}}
+<div class="smallcap"><a class="site-title" href="/">~/abhipraya</a></div>
+{{- end -}}

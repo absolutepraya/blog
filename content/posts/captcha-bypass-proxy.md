@@ -1,7 +1,8 @@
 ---
 title: "Bypassing Captchas With a 99% Win Rate (Without Solving a Single One)"
+seo_title: "Avoid Captchas in Headless Chromium With a Mobile Proxy"
 date: 2026-06-28
-description: "How to route a headless browser through a mobile-carrier residential proxy so anti-bot systems never throw a captcha in the first place. The setup, why it works, and how to wire it into any crawler or agent."
+description: "Route a headless browser through a mobile-carrier proxy so anti-bot systems never throw a captcha. The setup, why it works, and how to wire it into a crawler."
 tags: ["self-hosting", "proxies", "anti-bot", "web-scraping", "karakeep"]
 toc: true
 ---

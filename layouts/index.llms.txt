@@ -1,0 +1,17 @@
+{{- /* /llms.txt: a plain index of the blog for language-model crawlers. Public posts only, newest first. */ -}}
+# {{ .Site.Title }}
+
+> {{ .Site.Params.description }}
+
+Author: {{ .Site.Params.author }} ({{ "/about/" | absURL }}). The home page and each individual page are also available as Markdown: request one with an Accept: text/markdown header or append index.md to its URL.
+
+## Posts
+
+{{ $pages := where .Site.RegularPages "Section" "in" .Site.Params.mainSections -}}
+{{ range (where (where $pages "Params.hidden" "ne" true) "Params.password_hash" "eq" nil).ByDate.Reverse -}}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+{{ end }}
+## About
+
+- [About {{ .Site.Params.author }}]({{ "/about/" | absURL }})
+- [Portfolio](https://abhipraya.dev)

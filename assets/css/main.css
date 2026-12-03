@@ -756,6 +756,10 @@ article.post {
   display: inline;
 }
 
+.post-meta-author {
+  margin-inline: 0.75rem;
+}
+
 .post-meta .tags a, .post-meta .tags a:visited,
 .post-list-tags a, .post-list-tags a:visited {
   background-color: var(--bg-secondary);
@@ -1121,8 +1125,11 @@ article.post {
   margin-bottom: 1rem;
 }
 
-.site-intro p {
+.site-intro p,
+.site-intro h1 {
+  margin-bottom: 1rem;
   font-size: 0.875rem;
+  font-weight: 400;
   color: var(--text-muted);
 }
 
@@ -1341,6 +1348,9 @@ pre.mermaid {
     display: block;
     width: 100%;
     margin-top: 0;
+  }
+  .post-meta-author {
+    margin-inline: 0;
   }
   pre {
     margin-inline: -1rem;

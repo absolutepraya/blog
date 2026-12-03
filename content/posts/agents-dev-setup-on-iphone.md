@@ -1,8 +1,9 @@
 ---
 title: "Coding From My iPhone Without Coding On It"
+seo_title: "Code From an iPhone With Blink Shell, Mosh, and Tailscale"
 date: 2026-05-11
 lastmod: 2026-10-18
-description: "How I steer coding agents on a remote box from an iPhone with Blink Shell, Mosh, Tailscale, tmux, and voice input, plus how to get back in when a tailnet-only server locks you out."
+description: "Steer coding agents on a remote box from an iPhone with Blink Shell, Mosh, Tailscale, tmux, and voice, plus how to get back in after a tailnet lockout."
 tags: ["ai", "developer-tools", "workflow", "iphone", "blink-shell", "mobile"]
 toc: true
 numbered_headings: true

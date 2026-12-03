@@ -1,0 +1,15 @@
+{{- /* Sitemap of canonical, indexable pages only: no private pages, no noindex pages, no thin tag listings. */ -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{- range .Data.Pages }}
+    {{- $noindex := or (eq .Section "private") (eq .Kind "taxonomy") (and (eq .Kind "term") (lt (len .Pages) 2)) (strings.Contains (.Params.robots | default "") "noindex") .Params.password_hash }}
+    {{- if and .Permalink (not $noindex) }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not .Lastmod.IsZero }}
+    <lastmod>{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" | safeHTML }}</lastmod>
+    {{- end }}
+  </url>
+    {{- end }}
+  {{- end }}
+</urlset>

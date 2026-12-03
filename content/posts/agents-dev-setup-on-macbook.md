@@ -1,8 +1,9 @@
 ---
 title: "One Brain for Every Coding Agent"
+seo_title: "Share Skills and MCP Config Across Claude Code and Codex"
 date: 2026-03-13
 lastmod: 2026-10-18
-description: "How I keep instructions, skills, and MCP tools in one folder that Claude Code, Codex, and any future agent read from, so switching or dropping a tool never resets my workflow."
+description: "Keep instructions, skills, and MCP tools in one folder that Claude Code, Codex, and any future agent read, so switching tools never resets your workflow."
 tags: ["ai", "developer-tools", "workflow", "claude-code", "codex", "skills"]
 toc: true
 numbered_headings: true

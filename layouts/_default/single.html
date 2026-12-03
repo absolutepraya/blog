@@ -6,7 +6,7 @@
     </div>
 </div>
 <section class="site-header">
-    <h1 class="smallcap"><a class="site-title" href="/">~/abhipraya</a></h1>
+    {{ partial "site-brand.html" . }}
     {{ partial "nav.html" . }}
 </section>
 
@@ -37,8 +37,10 @@
         <h1 class="post-title">{{ .Title }}</h1>
         <p class="post-meta">
             <span class="post-meta-date">
-                <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "Jan 02, 2006" }}</time>
-            </span>{{ if .Params.tags }}
+                <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "Jan 02, 2006" }}</time>{{ if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}
+                <span class="post-meta-updated">(updated <time datetime="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Lastmod.Format "Jan 02, 2006" }}</time>)</span>{{ end }}
+            </span>
+            <span class="post-meta-author">by <a href="/about/" rel="author">{{ .Site.Params.author }}</a></span>{{ if .Params.tags }}
             <span class="tags">
                 {{ range .Params.tags }}
                 <a href="{{ "/tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a>
@@ -85,7 +87,7 @@
 </article>
 
 <div class="copyright">
-    <p>&copy; {{ now.Year }} <span class="footer-name">Daffa Abhipraya</span> | <a href="https://abhipraya.dev">Portfolio</a> | <a href="https://www.linkedin.com/in/absolutepraya/">LinkedIn</a></p>
+    <p>&copy; {{ now.Year }} <span class="footer-name">Daffa Abhipraya</span> | <a href="https://abhipraya.dev">Portfolio</a> | <a href="https://www.linkedin.com/in/daffaabhipraya/">LinkedIn</a></p>
 </div>
 </div>
 {{ end }}

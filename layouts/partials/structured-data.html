@@ -1,0 +1,51 @@
+{{- /*
+  JSON-LD for the blog. The person is the same entity as the portfolio's #person node, so the blog,
+  the portfolio, GitHub and LinkedIn merge into one identity instead of three look-alikes.
+  Every value below is visible on the page it describes: the title, description, dates, tags and the byline.
+*/ -}}
+{{- $page := .page -}}
+{{- $desc := .desc -}}
+{{- $site := $page.Site -}}
+{{- $base := strings.TrimSuffix "/" $site.BaseURL -}}
+{{- $personID := "https://abhipraya.dev/#person" -}}
+{{- $person := dict "@type" "Person" "@id" $personID "name" $site.Params.author "url" "https://abhipraya.dev/" -}}
+{{- $website := dict "@type" "WebSite" "@id" (printf "%s/#website" $base) "url" (printf "%s/" $base) "name" $site.Title "description" $site.Params.description "inLanguage" "en" "publisher" (dict "@id" $personID) -}}
+{{- $nodes := slice -}}
+{{- if eq $page.Section "private" -}}
+  {{- /* Private pages expose nothing structured. */ -}}
+{{- else if $page.IsHome -}}
+  {{- $blog := dict "@type" "Blog" "@id" (printf "%s/#blog" $base) "url" (printf "%s/" $base) "name" $site.Title "description" $site.Params.description "inLanguage" "en" "isPartOf" (dict "@id" (printf "%s/#website" $base)) "author" $person -}}
+  {{- $nodes = slice $website $blog -}}
+{{- else if eq $page.RelPermalink "/about/" -}}
+  {{- $me := dict "@type" "Person" "@id" $personID "name" $site.Params.author "url" "https://abhipraya.dev/" "sameAs" (slice "https://github.com/absolutepraya" "https://www.linkedin.com/in/daffaabhipraya/") -}}
+  {{- $profile := dict "@type" "ProfilePage" "@id" (printf "%s#profile" $page.Permalink) "url" $page.Permalink "name" $page.Title "inLanguage" "en" "isPartOf" (dict "@id" (printf "%s/#website" $base)) "mainEntity" $me -}}
+  {{- $nodes = slice $website $profile -}}
+{{- else if $page.IsPage -}}
+  {{- $post := dict
+      "@type" "BlogPosting"
+      "@id" (printf "%s#article" $page.Permalink)
+      "mainEntityOfPage" (dict "@type" "WebPage" "@id" $page.Permalink)
+      "headline" $page.Title
+      "description" $desc
+      "image" (partial "social-image.html" $page)
+      "datePublished" ($page.Date.Format "2006-01-02T15:04:05Z07:00")
+      "dateModified" ($page.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+      "url" $page.Permalink
+      "inLanguage" "en"
+      "wordCount" $page.WordCount
+      "author" $person
+      "publisher" (dict "@id" $personID)
+      "isPartOf" (dict "@id" (printf "%s/#blog" $base)) -}}
+  {{- with $page.Params.tags -}}
+    {{- $post = merge $post (dict "keywords" (delimit . ", ")) -}}
+  {{- end -}}
+  {{- $nodes = slice $post -}}
+{{- else -}}
+  {{- $list := dict "@type" "CollectionPage" "@id" (printf "%s#page" $page.Permalink) "url" $page.Permalink "name" $page.Title "description" $desc "inLanguage" "en" "isPartOf" (dict "@id" (printf "%s/#website" $base)) -}}
+  {{- $nodes = slice $list -}}
+{{- end -}}
+{{- if $nodes }}
+    <script type="application/ld+json">
+    {{ dict "@context" "https://schema.org" "@graph" $nodes | jsonify | safeJS }}
+    </script>
+{{- end }}

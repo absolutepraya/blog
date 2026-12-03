@@ -1,11 +1,26 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode }}">
+<html lang="{{ .Site.Language.Locale }}">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
-    {{ $desc := cond .IsHome .Site.Params.description (.Params.description | default (.Summary | plainify)) }}
+    {{- /* Title: seo_title (optional front matter) or the page title, plus the brand only while the result stays near 60 characters. */ -}}
+    {{- $pageTitle := .Params.seo_title | default .Title -}}
+    {{- $branded := printf "%s | %s" $pageTitle .Site.Title -}}
+    <title>{{ if .IsHome }}{{ .Site.Params.homeTitle | default .Site.Title }}{{ else if gt (len $branded) 62 }}{{ $pageTitle }}{{ else }}{{ $branded }}{{ end }}</title>
+    {{- /* Description: front matter, then a term/list sentence, then the summary, then the site description. */ -}}
+    {{- $desc := .Site.Params.description -}}
+    {{- if not .IsHome -}}
+      {{- if .Params.description -}}
+        {{- $desc = .Params.description -}}
+      {{- else if eq .Kind "term" -}}
+        {{- $desc = printf "%d %s tagged %s on the blog of %s." (len .Pages) (cond (eq (len .Pages) 1) "post" "posts") .Title .Site.Params.author -}}
+      {{- else if .IsPage -}}
+        {{- $desc = .Summary | plainify | default .Site.Params.description -}}
+      {{- else -}}
+        {{- $desc = printf "%s: posts by %s." .Title .Site.Params.author -}}
+      {{- end -}}
+    {{- end }}
     <meta name="description" content="{{ $desc }}">
     <meta name="author" content="{{ .Site.Params.author }}">
     <link rel="canonical" href="{{ .Permalink }}">
@@ -13,41 +28,7 @@
     {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
     {{ end -}}
     {{ partial "social-meta.html" . }}
-    <!-- JSON-LD -->
-    <script type="application/ld+json">
-    {{ if .IsPage -}}
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": {{ .Title | jsonify }},
-      "description": {{ $desc | jsonify }},
-      "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
-      "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}",
-      "url": "{{ .Permalink }}",
-      "author": {
-        "@type": "Person",
-        "name": "{{ .Site.Params.author }}",
-        "url": "https://abhipraya.dev"
-      },
-      "publisher": {
-        "@type": "Person",
-        "name": "{{ .Site.Params.author }}",
-        "url": "https://abhipraya.dev"
-      }
-    }
-    {{- else -}}
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "{{ .Site.Params.author }}",
-      "url": "https://abhipraya.dev",
-      "sameAs": [
-        "https://www.linkedin.com/in/absolutepraya/",
-        "https://blog.abhipraya.dev"
-      ]
-    }
-    {{- end }}
-    </script>
+    {{ partial "structured-data.html" (dict "page" . "desc" $desc) }}
     <link rel="preload" href="/fonts/ubuntu-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/ubuntu-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/ubuntu-mono-400.woff2" as="font" type="font/woff2" crossorigin>
