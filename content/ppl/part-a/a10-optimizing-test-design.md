@@ -35,7 +35,7 @@ Mutation testing asks the question line coverage cannot: *if this line changed, 
 
 The tool modifies source code in small, plausible ways called **mutants**: flipping `>` to `>=`, replacing `== 200` with `!= 200`, changing a string constant, deleting a function call. It then runs the test suite against each mutated version. If no test fails, the mutant **survived**, which proves a real bug of that shape would have shipped. The **mutation score** is the percentage of mutants killed.
 
-Academically this is a form of **fault-based testing**: the theory (Ammann & Offutt, Chapter 9) is that most real bugs are syntactically similar to these small mutations, so a test suite that kills most mutants will also catch most real bugs. Empirical studies back this up — the correlation between mutation score and real-bug detection is substantially tighter than the correlation between line coverage and real-bug detection.
+Academically this is a form of **fault-based testing**: the theory (Ammann & Offutt, Chapter 9) is that most real bugs are syntactically similar to these small mutations, so a test suite that kills most mutants will also catch most real bugs. Empirical studies back this up - the correlation between mutation score and real-bug detection is substantially tighter than the correlation between line coverage and real-bug detection.
 
 ### Tooling Choice
 
@@ -89,7 +89,7 @@ The Stryker `break: 50` threshold is load-bearing: it fails the CI job if mutati
 The initial mutmut run on `src/app/services/` scored in the high 60s. Several individual services scored as low as 45%. The gap was almost entirely in **assertion strength**. Tests were written like:
 
 ```python
-# Weak assertion — passes against many wrong implementations
+# Weak assertion - passes against many wrong implementations
 result = await service.create_invoice(data)
 assert result is not None
 assert result.id  # just truthy
@@ -103,7 +103,7 @@ Surviving mutants can be read as a spec: each one describes behavior the code ha
 
 | TDD step | Mutation-killing equivalent |
 |----------|-----------------------------|
-| Write a failing test | Pick a surviving mutant — that is the failing test, expressed as code the tests cannot distinguish from the real implementation |
+| Write a failing test | Pick a surviving mutant - that is the failing test, expressed as code the tests cannot distinguish from the real implementation |
 | Make it pass | Write a test whose assertions kill the mutant (and by construction, pass on the real code) |
 | Refactor | Re-run mutmut. Confirm new survivors, iterate |
 
@@ -135,7 +135,7 @@ def test_send_email_returns_provider_message_id() -> None:
 
 Three distinct assertions killing three distinct mutation classes: `success is True` kills mutants returning `success=False`, `message_id == "res_abc123"` kills mutants returning `None` or a hardcoded constant, `assert_called_once()` kills mutants that skip the Resend call entirely. Each assertion is load-bearing.
 
-Some survivors require integration tests to kill because the behavior under mutation depends on actual database semantics. Consider `ClientService.search` using `ilike` for case-insensitive matching. Mutmut changed it to `like` (case-sensitive) and no unit test noticed — mocked DB clients accept both silently. The kill:
+Some survivors require integration tests to kill because the behavior under mutation depends on actual database semantics. Consider `ClientService.search` using `ilike` for case-insensitive matching. Mutmut changed it to `like` (case-sensitive) and no unit test noticed - mocked DB clients accept both silently. The kill:
 
 ```python
 async def test_search_is_case_insensitive(real_db: Client) -> None:
@@ -167,7 +167,7 @@ The progression across phases:
 
 | Phase | New tests added | Cumulative mutation score (API) |
 |-------|-----------------|---------------------------------|
-| Baseline (after config + CI wiring) | — | ~66% |
+| Baseline (after config + CI wiring) | - | ~66% |
 | Round 2 (broad-sweep survivor-killing) | ~200 | ~75% |
 | Round 3 (per-method survivor targeting) | ~200 | **80.3%** |
 
@@ -227,7 +227,7 @@ The frontend uses fast-check to verify format invariants across 500 random input
 import * as fc from 'fast-check'
 import { formatCurrency } from '@/lib/format'
 
-describe('formatCurrency — property-based tests', () => {
+describe('formatCurrency - property-based tests', () => {
   it('always contains "Rp" for IDR currency', () => {
     fc.assert(
       fc.property(
@@ -255,7 +255,7 @@ describe('formatCurrency — property-based tests', () => {
 })
 ```
 
-Three properties, 1200 cumulative sampled inputs per run, all verifying shape invariants that hand-written tests would enumerate once or twice each. The shrinking behavior matters in production: when `formatCurrency` once broke on a specific very-small negative double, fast-check shrank the failing input to `-0.0000009` — a value no hand-written test would have imagined.
+Three properties, 1200 cumulative sampled inputs per run, all verifying shape invariants that hand-written tests would enumerate once or twice each. The shrinking behavior matters in production: when `formatCurrency` once broke on a specific very-small negative double, fast-check shrank the failing input to `-0.0000009` - a value no hand-written test would have imagined.
 
 ### What Property-Based Testing Actually Caught
 
@@ -280,7 +280,7 @@ In our codebase property-based tests are deliberately concentrated in two files 
 
 ## Technique 3: Branch Coverage as Control-Flow-Graph Proxy
 
-Mutation testing and property-based testing both bound input behavior. Control-Flow-Graph (CFG) analysis (Ammann & Offutt, Chapter 7) bounds execution paths: every branch of every conditional should be exercised by at least one test. Line coverage misses this entirely — a test can cover every line of an `if/else` block by executing only one branch if both branches write to the same variable.
+Mutation testing and property-based testing both bound input behavior. Control-Flow-Graph (CFG) analysis (Ammann & Offutt, Chapter 7) bounds execution paths: every branch of every conditional should be exercised by at least one test. Line coverage misses this entirely - a test can cover every line of an `if/else` block by executing only one branch if both branches write to the same variable.
 
 Implementing full CFG traversal requires symbolic execution tooling that most teams will never adopt. But the 80/20 proxy is **branch coverage**, which simply instruments the `if/else` / `and/or` / loop-exit-condition branches and checks that each has at least one test exercising it. Every mainstream coverage library can produce branch coverage; the trick is to enforce it with a CI quality gate rather than treating it as optional telemetry.
 
@@ -335,7 +335,7 @@ def apply_discount(amount: float, is_vip: bool) -> float:
     return amount
 ```
 
-A single test calling `apply_discount(100.0, True)` gives 100% line coverage — every line in the function runs. But branch coverage shows `is_vip == False` is unexercised, and mutmut will promptly generate the `if not is_vip:` mutant which this single test cannot kill. Branch coverage requires *two* tests, one per branch, before the CFG is satisfied. Line coverage alone hides the second case.
+A single test calling `apply_discount(100.0, True)` gives 100% line coverage - every line in the function runs. But branch coverage shows `is_vip == False` is unexercised, and mutmut will promptly generate the `if not is_vip:` mutant which this single test cannot kill. Branch coverage requires *two* tests, one per branch, before the CFG is satisfied. Line coverage alone hides the second case.
 
 This is why SonarQube's gate is configured on `new_coverage` (which is branch coverage on changed lines), not on `new_line_coverage` (which would have accepted the one-test version above).
 

@@ -76,9 +76,9 @@ export default function () {
 
 **Why a ramp profile, not a flat 50 users?** The ramp catches saturation behaviour that a flat load misses. If the system handles 10 users at 100ms p95 but jumps to 800ms at 50 users, the ramp shows that as a curve. A flat 50-user test would just show "p95 is 800ms" with no information about *where* it broke down.
 
-**Why the four endpoints?** They are the highest-value paths in the application: dashboard rendering, overdue invoice listing, invoice CRUD. The health check is a baseline — if `/api/health` is slow, the problem is upstream of the application (database, network, container resources). Including it lets us distinguish "the dashboard query is slow" from "everything is slow."
+**Why the four endpoints?** They are the highest-value paths in the application: dashboard rendering, overdue invoice listing, invoice CRUD. The health check is a baseline - if `/api/health` is slow, the problem is upstream of the application (database, network, container resources). Including it lets us distinguish "the dashboard query is slow" from "everything is slow."
 
-**Why p95 < 500ms?** This is the threshold that **fails the CI job**. Below it the build is green; above it the build fails and merge is blocked. The choice of 500ms is not arbitrary — it is the latency at which a UI feels "responsive but not snappy" in the human-perception literature. We picked it as the boundary between acceptable and worth-investigating.
+**Why p95 < 500ms?** This is the threshold that **fails the CI job**. Below it the build is green; above it the build fails and merge is blocked. The choice of 500ms is not arbitrary - it is the latency at which a UI feels "responsive but not snappy" in the human-perception literature. We picked it as the boundary between acceptable and worth-investigating.
 
 ### What the Load Test Catches That Unit Tests Don't
 
@@ -88,7 +88,7 @@ The CI job runs k6 on every MR via the `load-test:` job in `.gitlab-ci.yml`. A f
 
 ## 2. Behaviour-Driven Development with pytest-bdd
 
-Test code is the second-most-read documentation a project has, after the README. Engineers read tests to understand what the code is supposed to do. But tests written in raw pytest assertions are unreadable by anyone outside the engineering team — and "anyone outside the engineering team" includes the lecturer marking your project, the product owner reviewing requirements, and you in three months when you have forgotten the context.
+Test code is the second-most-read documentation a project has, after the README. Engineers read tests to understand what the code is supposed to do. But tests written in raw pytest assertions are unreadable by anyone outside the engineering team - and "anyone outside the engineering team" includes the lecturer marking your project, the product owner reviewing requirements, and you in three months when you have forgotten the context.
 
 [pytest-bdd](https://pytest-bdd.readthedocs.io/) plus [Gherkin](https://cucumber.io/docs/gherkin/) closes this gap by separating the spec (Gherkin, plain English) from the execution (pytest, Python). The spec lives in `.feature` files; the executor lives in `.py` step definitions; pytest-bdd binds them together at test discovery.
 
@@ -163,7 +163,7 @@ We currently have **13 scenarios across 3 feature files** (`invoice_creation.fea
 
 ### The Honest Limit of BDD
 
-BDD scenarios are most valuable when the behaviour they describe is **actually negotiated with stakeholders**. If the engineer writes both the Gherkin and the Python, BDD becomes a more verbose way to write tests with no extra value. We use it specifically for behaviours where the requirement comes from outside engineering (status transitions, overpayment policy, late-fee calculations) — places where the "executable spec" framing pays off because a non-engineer might read the feature file and say "actually, we want overpayments to credit the next invoice, not error." The bug gets caught in the spec, not in production.
+BDD scenarios are most valuable when the behaviour they describe is **actually negotiated with stakeholders**. If the engineer writes both the Gherkin and the Python, BDD becomes a more verbose way to write tests with no extra value. We use it specifically for behaviours where the requirement comes from outside engineering (status transitions, overpayment policy, late-fee calculations) - places where the "executable spec" framing pays off because a non-engineer might read the feature file and say "actually, we want overpayments to credit the next invoice, not error." The bug gets caught in the spec, not in production.
 
 ## 3. SAST and Supply-Chain Scanning with Bandit + pnpm audit
 
@@ -181,9 +181,9 @@ The naïve approach is "fail the build on any finding." This produces alert fati
 ```bash
 # .gitlab-ci.yml security:sast job
 if [ "$BANDIT_HIGH" -gt 0 ] || [ "$CRITICAL" -gt 0 ] || [ "$HIGH" -gt 0 ]; then
-  exit 1   # red — blocks merge
+  exit 1   # red - blocks merge
 elif [ "$BANDIT_MEDIUM" -gt 0 ] || [ "$MODERATE" -gt 0 ]; then
-  exit 77  # yellow — soft fail, allows merge with visible warning
+  exit 77  # yellow - soft fail, allows merge with visible warning
 fi
 ```
 
@@ -201,11 +201,11 @@ The yellow state is the load-bearing innovation. A blanket "any finding fails" g
 
 Earlier in the project, `pnpm audit` flagged a high-severity advisory against axios (`GHSA-3p68-rc4w-qgx5`, an SSRF vulnerability via absolute URLs in path arguments). The CI job went red on the MR that introduced an axios upgrade in a transitive dependency. We pinned axios to the patched version, the audit went green, the MR merged. Total triage time: ~10 minutes. Without the audit, we would have shipped the vulnerable version into production and had no automated signal that anything was wrong.
 
-The point is not that this single advisory was particularly dangerous to *our* application — we don't construct axios URLs from user input — but that the CI job did the work of *checking*. The cost of the check is measured in CI minutes; the cost of *not* checking is measured in incident response.
+The point is not that this single advisory was particularly dangerous to *our* application - we don't construct axios URLs from user input - but that the CI job did the work of *checking*. The cost of the check is measured in CI minutes; the cost of *not* checking is measured in incident response.
 
 ### Bandit's False-Positive Discipline
 
-Bandit will flag any use of `Markup()` from MarkupSafe as a B704 (markup safety) issue. This is correct in the abstract — `Markup()` bypasses Jinja2 autoescaping — but in our code, `Markup()` is used inside a `SandboxedEnvironment` that already has `autoescape=True`, with input that has been through a Bleach allowlist sanitiser. The flag is a false positive for our specific context.
+Bandit will flag any use of `Markup()` from MarkupSafe as a B704 (markup safety) issue. This is correct in the abstract - `Markup()` bypasses Jinja2 autoescaping - but in our code, `Markup()` is used inside a `SandboxedEnvironment` that already has `autoescape=True`, with input that has been through a Bleach allowlist sanitiser. The flag is a false positive for our specific context.
 
 The right response is not to disable B704 globally. It is to add an inline `# nosec B704` with a comment explaining *why* this specific call is safe:
 
@@ -238,7 +238,7 @@ The CI job `api:schema-test` runs Schemathesis against a dedicated **staging Sup
 ```yaml
 api:schema-test:
   stage: quality
-  resource_group: schema-staging   # serialise — only one schema-test runs at a time
+  resource_group: schema-staging   # serialise - only one schema-test runs at a time
   variables:
     SUPABASE_URL: $STAGING_SUPABASE_URL
     SUPABASE_KEY: $STAGING_SUPABASE_KEY
@@ -306,7 +306,7 @@ The same anti-overclaiming discipline as in the other testing blogs. None of the
 
 - Cold-start latency. Our test ramps in 10 seconds; real-world traffic spikes can hit before any caches warm up.
 - Database lock contention under writes. The test is read-heavy; write-heavy load profiles need different scenarios.
-- Network-level issues (TLS handshake cost, CDN cache miss patterns) — these are upstream of what k6 measures.
+- Network-level issues (TLS handshake cost, CDN cache miss patterns) - these are upstream of what k6 measures.
 
 **BDD does not catch:**
 
@@ -331,7 +331,7 @@ The combination still leaves gaps: bugs that require *all four contexts simultan
 
 **Worth it: Schemathesis on staging.** The drift bugs it catches are the boring kind that nobody else would have found until a frontend developer hit a 500 in production. Three of those a quarter is enough to justify the CI job's cost.
 
-**Worth it but underused: BDD.** We have 13 scenarios and the framework is ready for many more. The bottleneck is not technical — it is finding the time to negotiate scenarios with non-engineer stakeholders rather than just writing them as a tax. The 39 planned scenarios in our backlog are mostly "we know what these should be, we just have to do the work."
+**Worth it but underused: BDD.** We have 13 scenarios and the framework is ready for many more. The bottleneck is not technical - it is finding the time to negotiate scenarios with non-engineer stakeholders rather than just writing them as a tax. The 39 planned scenarios in our backlog are mostly "we know what these should be, we just have to do the work."
 
 **Mixed: k6 load testing.** Useful as a regression detector, less useful for *capacity planning* in a pre-launch project. We don't know what real traffic shapes look like, so the choice of "ramp from 10 to 50 users over 40 seconds" is a guess. The threshold catches obvious slowdowns; tuning the test for realistic load will require traffic data we don't yet have. Our pragmatic approach: keep the regression-detection threshold strict, defer capacity-planning load profiles until we have user data.
 

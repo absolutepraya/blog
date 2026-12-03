@@ -31,7 +31,7 @@ Each of the four manual scans below targets a specific gap that CI SAST plus dep
 | Tool | Layer | The gap it closes |
 |------|-------|-------------------|
 | [Nuclei](https://github.com/projectdiscovery/nuclei) | DAST against live system | Configuration drift visible only at runtime (exposed admin panels, weak ciphers, default error pages) |
-| `testssl.sh` | Deep TLS analysis | Cipher suites, certificate chain, forward secrecy, OCSP stapling — far past what generic DAST templates check |
+| `testssl.sh` | Deep TLS analysis | Cipher suites, certificate chain, forward secrecy, OCSP stapling - far past what generic DAST templates check |
 | `gitleaks` | Secret scanning across git history | API keys, tokens, passwords accidentally committed, including in old commits |
 | `nmap` | Network port mapping at the origin | What is *actually* exposed on the VM behind the CDN, which Cloudflare hides from public scans |
 
@@ -154,13 +154,13 @@ testssl ran 378 individual checks per host. Headline findings, grouped by severi
 
 **LOW severity (concentrated on cipher details):**
 
-- `TLS1`, `TLS1_1` — confirms Nuclei finding that legacy versions are negotiable.
-- `cipherlist_OBSOLETED` — obsolete cipher list still offered.
-- `cipher-tls1_xc009`, `cipher-tls1_xc00a`, plus several `cipher-tls1_1_*` and `cipher-tls1_2_*` — specific cipher suite IDs flagged (each one is a CBC variant testssl prefers be removed).
-- `LUCKY13` — Lucky13 timing attack on CBC ciphers. Related to TLS 1.0/1.1 enablement.
-- `cert_trust_wildcard` — wildcard certificate trust note (informational about how trust resolves).
-- `DNS_CAArecord` — no CAA DNS record published (recommendation to add `CAA` records pinning the issuing CA).
-- `FS_TLS12_sig_algs` — note about TLS 1.2 signature algorithms.
+- `TLS1`, `TLS1_1` - confirms Nuclei finding that legacy versions are negotiable.
+- `cipherlist_OBSOLETED` - obsolete cipher list still offered.
+- `cipher-tls1_xc009`, `cipher-tls1_xc00a`, plus several `cipher-tls1_1_*` and `cipher-tls1_2_*` - specific cipher suite IDs flagged (each one is a CBC variant testssl prefers be removed).
+- `LUCKY13` - Lucky13 timing attack on CBC ciphers. Related to TLS 1.0/1.1 enablement.
+- `cert_trust_wildcard` - wildcard certificate trust note (informational about how trust resolves).
+- `DNS_CAArecord` - no CAA DNS record published (recommendation to add `CAA` records pinning the issuing CA).
+- `FS_TLS12_sig_algs` - note about TLS 1.2 signature algorithms.
 
 **What's actually GOOD (positive evidence from testssl):**
 

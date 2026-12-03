@@ -1,7 +1,8 @@
 ---
-title: "Bypassing Captchas With a 99% Win Rate (Without Solving a Single One)"
+title: "Avoiding Captchas Without Solving a Single One"
 seo_title: "Avoid Captchas in Headless Chromium With a Mobile Proxy"
 date: 2026-06-28
+lastmod: 2026-12-03
 description: "Route a headless browser through a mobile-carrier proxy so anti-bot systems never throw a captcha. The setup, why it works, and how to wire it into a crawler."
 tags: ["self-hosting", "proxies", "anti-bot", "web-scraping", "karakeep"]
 toc: true
@@ -54,7 +55,7 @@ The recipe is one sentence: run your headless browser behind a residential proxy
 
 That is the whole thing. The browser stays exactly the same, real Chromium, no patched fingerprints. Only the exit IP changes, and that single change moves you from the bottom of the trust hierarchy to the top.
 
-So why 99 percent and not 100? Two reasons worth being honest about. First, the IP layer is decisive but not the only layer, and an occasional site with aggressive behavioral detection still trips. Second, and this is the important nuance for my use case: my crawler does one human-paced page load per saved bookmark. It is low volume. Cloudflare's newer models can flag residential-proxy abuse, but they need traffic volume to build a behavioral signal, and a few screenshots a day never gets there. At low volume, winning the IP layer is winning everything. At agent scale (more on that below) that stops being true.
+Fair warning: I did not count a success rate. The 95 to 99 percent figure above is DataDome's, not mine. What I can say is that the broken previews on my VPS filled in after the switch and I have not seen a captcha screenshot since. Two caveats on why this holds up for me. First, the IP layer is decisive but not the only layer, so a site with aggressive behavioral detection can still trip you. Second, my crawler does one human-paced page load per saved bookmark. Cloudflare's newer models can flag residential-proxy abuse, but they need traffic volume to build a behavioral signal, and a few screenshots a day never gets there. At low volume, winning the IP layer is winning almost everything. At agent scale (more on that below) that stops being true.
 
 ## Setting it up
 
@@ -67,7 +68,7 @@ You want a residential or mobile provider that lets you target a specific carrie
 These services usually encode routing in the proxy username and expose the rest in a panel. Mine looks like:
 
 ```text
-daffabhi-region-Rand
+USER-region-Rand
 ```
 
 The `-region-Rand` suffix means "rotate region randomly," which is what gives you a fresh IP per session. To pin a specific carrier, you set its ASN in the panel's ASN selector. Finding the code is the one slightly manual step, and the provider's own advice was the simplest version of it: Google "Telkomsel ASN" and use the number from the first result. For Telkomsel that is **AS23693**. Set that, and every exit IP now reads as Telkomsel mobile traffic.
@@ -94,11 +95,7 @@ The first two route the headless browser's traffic through the gateway. `CRAWLER
 
 ## Extending it to agents
 
-I built this for a deterministic crawler: a fixed pipeline that loads a page and screenshots it. I have not pointed it at an AI agent yet, but the mechanism is identical, and it is the obvious next step.
-
-For an agent driving a browser, you would rotate the exit IP per browser spawn or per task, so each session looks like a different mobile user. The proxy config is the same, you just wire the rotation into wherever the agent launches its browser context.
-
-One honest caveat about the jump from crawler to agent: agents are not low-volume. An agent clicking through a site generates a lot of navigation, and that is exactly the regime where behavioral detection wakes up. The IP layer alone will not carry you there. On top of the trusted IP you would also want a consistent browser fingerprint and human-like pacing. The IP is the foundation, not the whole building.
+I have not pointed this at an AI agent yet. The mechanism would be the same, with a fresh exit IP per browser spawn. The catch is that agents click through a lot of pages, and heavy navigation is where behavioral detection wakes up, so you would also want a consistent browser fingerprint and human-like pacing. The IP is the foundation, not the whole building.
 
 ## Use it responsibly
 

@@ -187,12 +187,12 @@ local status_icon="🟢"
 if [ "$is_green" = true ]; then
   # Collapsed: one-liner summary, expandable on click
   echo "<details>"
-  echo "<summary>${status_icon} <b>API Tests</b> — 554 passed, 91% coverage</summary>"
+  echo "<summary>${status_icon} <b>API Tests</b> - 554 passed, 91% coverage</summary>"
   echo "$table"
   echo "</details>"
 else
   # Expanded: full table visible, reviewer can't miss it
-  echo "${status_icon} <b>API Tests</b> — 550 passed, 4 failed"
+  echo "${status_icon} <b>API Tests</b> - 550 passed, 4 failed"
   echo "$table"
 fi
 ```
