@@ -18,7 +18,7 @@
   {{- $nodes = slice $website $blog -}}
 {{- else if eq $page.RelPermalink "/about/" -}}
   {{- $me := dict "@type" "Person" "@id" $personID "name" $site.Params.author "url" "https://abhipraya.dev/" "sameAs" (slice "https://github.com/absolutepraya" "https://www.linkedin.com/in/daffaabhipraya/") -}}
-  {{- $profile := dict "@type" "ProfilePage" "@id" (printf "%s#profile" $page.Permalink) "url" $page.Permalink "name" $page.Title "description" $desc "inLanguage" "en" "isPartOf" (dict "@id" (printf "%s/#website" $base)) "mainEntity" $me -}}
+  {{- $profile := dict "@type" "ProfilePage" "@id" (printf "%s#profile" $page.Permalink) "url" $page.Permalink "name" $page.Title "inLanguage" "en" "isPartOf" (dict "@id" (printf "%s/#website" $base)) "mainEntity" $me -}}
   {{- $nodes = slice $website $profile -}}
 {{- else if $page.IsPage -}}
   {{- $post := dict

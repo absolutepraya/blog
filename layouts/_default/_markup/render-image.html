@@ -10,4 +10,4 @@
     {{- $imgSrc = $webpSrc -}}
   {{- end -}}
 {{- end -}}
-<img src="{{ $imgSrc }}" alt="{{ $alt }}"{{ partial "img-attrs.html" $imgSrc | safeHTMLAttr }}{{ with $title }} title="{{ . }}"{{ end }}>
+<img src="{{ $imgSrc }}" alt="{{ $alt }}"{{ partial "img-attrs.html" $imgSrc | safeHTMLAttr }} loading="lazy" decoding="async"{{ with $title }} title="{{ . }}"{{ end }}>

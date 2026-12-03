@@ -31,7 +31,7 @@
   {{- if or $width $height -}}
   <img src="{{ $imgSrc }}" alt="{{ $alt }}"{{ with $width }} width="{{ . }}"{{ end }}{{ with $height }} height="{{ . }}"{{ end }} loading="{{ $loading | default "lazy" }}" decoding="async">
   {{- else -}}
-  <img src="{{ $imgSrc }}" alt="{{ $alt }}"{{ partial "img-attrs.html" $imgSrc | safeHTMLAttr }}>
+  <img src="{{ $imgSrc }}" alt="{{ $alt }}"{{ partial "img-attrs.html" $imgSrc | safeHTMLAttr }} loading="{{ $loading | default "lazy" }}" decoding="async">
   {{- end }}
   {{- if $link }}</a>{{ end }}
   {{- if or $title $caption $attr }}

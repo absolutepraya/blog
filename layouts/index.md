@@ -8,7 +8,7 @@ Canonical URL: {{ .Permalink }}
 ## Posts
 
 {{ $pages := where .Site.RegularPages "Type" "in" .Site.Params.mainSections -}}
-{{ range (where $pages "Params.hidden" "ne" true).ByDate.Reverse -}}
+{{ range (where (where $pages "Params.hidden" "ne" true) "Params.password_hash" "eq" nil).ByDate.Reverse -}}
 - [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }}){{ with .Description }}: {{ . }}{{ end }}
 {{ end }}
 ## More

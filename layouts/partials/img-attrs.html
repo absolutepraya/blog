@@ -1,7 +1,7 @@
-{{- /* width/height (so the browser reserves space and CLS stays near zero) for a local /images/ file, plus lazy decoding. Takes the served path. */ -}}
+{{- /* width/height (so the browser reserves space and CLS stays near zero) for a local /images/ file, Takes the served path. */ -}}
 {{- $disk := printf "static%s" . -}}
 {{- if and (hasPrefix . "/images/") (fileExists $disk) (not (strings.HasSuffix . ".svg")) -}}
   {{- with try (images.Config $disk) -}}
     {{- with .Value }} width="{{ .Width }}" height="{{ .Height }}"{{ end -}}
   {{- end -}}
-{{- end }} loading="lazy" decoding="async"
+{{- end -}}
