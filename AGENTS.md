@@ -77,6 +77,8 @@ Post content here in standard Markdown.
 | `toc` | No | Side outline (default: `true`). Set `false` to hide the left-side TOC on desktop |
 | `numbered_headings` | No | Set `true` to auto-number `h2`/`h3` headings (`1.`, `1.1.`, ...) in body and side outline |
 | `math` | No | Set `true` to enable LaTeX math rendering via KaTeX |
+| `seo_title` | No | Search-result `<title>` when it should differ from the voice-driven H1. Social cards and the H1 keep `title`. Aim for 50 to 60 characters with the query phrase first |
+| `robots` | No | Set `"noindex, follow"` to keep a page out of the index and the sitemap (used on `/posts/`) |
 | `draft` | No | Set `true` to hide from production builds |
 | `password_hash` | No | SHA-256 hex digest of post password. Shows a client-side password prompt; cached in localStorage per post slug |
 | `social_image` | No | Absolute URL or site-relative image path that replaces the generated social preview card for this page |
@@ -101,6 +103,20 @@ Every public page receives an automatically generated 1200 by 630 PNG social pre
 Private pages emit no social-preview metadata and receive `noindex, nofollow, noimageindex`.
 
 Use `social_image` only when a post needs an intentional custom preview image. The normal generated card remains the default. Generated card files are written to `static/social/` during `npm run build`, including Cloudflare deployments, and are gitignored. Do not edit generated cards by hand.
+
+## SEO and AEO
+
+Technical SEO lives in the templates, so a new post needs only a good `title`, `description` (150 to 160 characters, answer-first) and optional `seo_title`.
+
+- **Title tag** (`baseof.html`): `seo_title` or `title`, plus ` | Daffa Abhipraya` only while the result stays under about 62 characters. The home title is `params.homeTitle`.
+- **One H1 per page**: the `~/abhipraya` wordmark (`partials/site-brand.html`) is the H1 only on the home page. List, tag and post pages use their own title as the single H1.
+- **Meta description**: front matter, else a generated sentence for tag and list pages, else the summary, else `params.description`.
+- **Structured data** (`partials/structured-data.html`): a `@graph` per page type (`WebSite` and `Blog` on home, `ProfilePage` on `/about/`, `BlogPosting` on posts, `CollectionPage` elsewhere). The author and publisher reference the portfolio's `https://abhipraya.dev/#person` node, so the blog, portfolio, GitHub and LinkedIn resolve to one person. Every value must stay visible on the page (title, description, dates, tags, byline). Do not invent facts in `/about/`; they come from the portfolio.
+- **Sitemap** (`layouts/sitemap.xml`): only canonical, indexable pages. Private pages, password posts, `robots: noindex` pages, the all-tags page and tag pages with fewer than two posts are left out, and those tag pages carry `noindex, follow`. The unused default `category` taxonomy is disabled in `hugo.toml`.
+- **Images**: the render hook and `figure` shortcode add `width`, `height`, `loading="lazy"` and `decoding="async"` (read from the file by `partials/img-attrs.html`).
+- **Byline and freshness**: each post shows `by Daffa Abhipraya` (links to `/about/`, `rel="author"`) and an `(updated ...)` date when `lastmod` differs from `date`. Bump `lastmod` only for real content changes.
+- **`/llms.txt`** (`layouts/index.llms.txt`) lists public posts with their descriptions and is generated on every build.
+- The LinkedIn profile is `https://www.linkedin.com/in/daffaabhipraya/`, the same URL the portfolio and GitHub use. Keep it identical everywhere.
 
 ## Portfolio Feed
 

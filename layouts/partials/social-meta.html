@@ -3,9 +3,15 @@
 {{- if not .IsHome -}}
   {{- $description = .Params.description | default (.Summary | plainify) | default $description -}}
 {{- end -}}
+{{- /* Thin or duplicate listings stay crawlable (so links keep flowing) but out of the index. */ -}}
+{{- $thin := or (and (eq .Kind "term") (lt (len .Pages) 2)) (eq .Kind "taxonomy") (strings.Contains (.Params.robots | default "") "noindex") -}}
 {{- if $isPrivate -}}
 <meta name="robots" content="noindex, nofollow, noimageindex">
+{{- else if $thin -}}
+<meta name="robots" content="noindex, follow">
 {{- else -}}
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:locale" content="en_US">
   {{- $image := partial "social-image.html" . -}}
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">

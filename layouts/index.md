@@ -16,4 +16,4 @@ Canonical URL: {{ .Permalink }}
 - [About]({{ "/about/" | absURL }})
 - [Portfolio](https://abhipraya.dev)
 - [GitHub](https://github.com/absolutepraya)
-- [LinkedIn](https://www.linkedin.com/in/absolutepraya/)
+- [LinkedIn](https://www.linkedin.com/in/daffaabhipraya/)

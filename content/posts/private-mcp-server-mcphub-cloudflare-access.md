@@ -1,5 +1,6 @@
 ---
 title: "Run a Private MCP Server With MCPHub and a Cloudflare Access Allowlist"
+seo_title: "Private MCP Server With MCPHub and Cloudflare Access"
 date: 2026-10-19
 description: "Self-host MCP tools behind MCPHub and let only the accounts you choose in, using a Cloudflare Access email allowlist."
 tags: ["mcp", "mcphub", "cloudflare", "self-hosting", "oauth", "security"]

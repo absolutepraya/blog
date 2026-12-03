@@ -1,11 +1,11 @@
 {{ define "main" }}
 <section class="site-header">
-    <h1 class="smallcap"><a class="site-title" href="/">~/abhipraya</a></h1>
+    {{ partial "site-brand.html" . }}
     {{ partial "nav.html" . }}
 </section>
 
 <section class="site-intro">
-    <p>Posts tagged "{{ .Title }}"</p>
+    <h1>Posts tagged "{{ .Title }}"</h1>
 </section>
 
 <section class="home">
@@ -25,6 +25,6 @@
 
 <hr>
 <div class="copyright">
-    <p>&copy; {{ now.Year }} <span class="footer-name">Daffa Abhipraya</span> | <a href="https://abhipraya.dev">Portfolio</a> | <a href="https://www.linkedin.com/in/absolutepraya/">LinkedIn</a></p>
+    <p>&copy; {{ now.Year }} <span class="footer-name">Daffa Abhipraya</span> | <a href="https://abhipraya.dev">Portfolio</a> | <a href="https://www.linkedin.com/in/daffaabhipraya/">LinkedIn</a></p>
 </div>
 {{ end }}

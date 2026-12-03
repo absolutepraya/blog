@@ -28,7 +28,11 @@
   {{- if $link }}
   <a href="{{ $link }}"{{ with $target }} target="{{ . }}"{{ end }}{{ with $rel }} rel="{{ . }}"{{ end }}>
   {{- end }}
-  <img src="{{ $imgSrc }}" alt="{{ $alt }}"{{ with $width }} width="{{ . }}"{{ end }}{{ with $height }} height="{{ . }}"{{ end }}{{ with $loading }} loading="{{ . }}"{{ end }}>
+  {{- if or $width $height -}}
+  <img src="{{ $imgSrc }}" alt="{{ $alt }}"{{ with $width }} width="{{ . }}"{{ end }}{{ with $height }} height="{{ . }}"{{ end }} loading="{{ $loading | default "lazy" }}" decoding="async">
+  {{- else -}}
+  <img src="{{ $imgSrc }}" alt="{{ $alt }}"{{ partial "img-attrs.html" $imgSrc | safeHTMLAttr }}>
+  {{- end }}
   {{- if $link }}</a>{{ end }}
   {{- if or $title $caption $attr }}
   <figcaption>

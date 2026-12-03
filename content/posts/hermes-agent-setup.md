@@ -1,8 +1,9 @@
 ---
 title: "Meet My Friend Who Lives on My VPS"
+seo_title: "Hermes Agent on a VPS: Setup, Personality, and Cron Jobs"
 date: 2026-05-10
 lastmod: 2026-10-18
-description: "How I replaced 1 GB of always-on Claude Code with a Hermes Agent named Yanto, and the rules I learned for giving an AI agent a server, a personality, and scheduled jobs without letting it make things up."
+description: "Set up a Hermes Agent on a VPS: how Yanto replaced 1 GB of always-on Claude Code, plus the rules for giving an agent a personality and scheduled jobs."
 tags: ["ai", "hermes-agent", "personal-assistant", "vps", "self-hosted", "telegram", "discord", "whatsapp"]
 toc: true
 numbered_headings: true
