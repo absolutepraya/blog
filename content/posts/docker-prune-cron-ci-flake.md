@@ -8,7 +8,7 @@ toc: true
 numbered_headings: true
 ---
 
-Half of our pipelines were failing on the same Docker error, and each failure burned 25 minutes before the job timed out. The fix was not a retry loop, because the error was a symptom of something else on the build machine deleting files while a pull was running. Here is how I found that something, and what I left behind so the next failure takes a minute instead of 25.
+Half of our pipelines were failing on the same Docker error, and each failure burned 25 minutes before the job timed out. The fix was not a retry loop, because the error was a symptom of something else on the build machine deleting files while a pull was running. Here is how I found that something, and what I left behind so the next failure of this kind stops in minutes instead of 25.
 
 ## The Symptom
 
@@ -22,7 +22,7 @@ The CLI did not give up. It retried the same ingest path, hit the same error, an
 
 ## Why I Did Not Add a Retry
 
-A retry loop was the five-minute answer. I skipped it because of what the error says: a file went missing in the middle of a pull. That does not happen from a flaky network. It happens when something else is deleting layers while the pull is writing them. A retry would just walk into the same race again, more slowly.
+A retry loop was the five-minute answer. I skipped it because of what the error says: a file went missing in the middle of a pull. A flaky network usually looks different. This looks like what happens when something else is deleting layers while the pull is writing them. A retry would just walk into the same race again, more slowly.
 
 I wrote down the candidates before looking at anything: network trouble, a bug in the Supabase CLI, disk pressure on the runner, or something deleting data under Docker. Each of the first three would have ended in a band-aid. Only the fourth explained why the failure was sporadic and why it surfaced as a missing file.
 
@@ -58,7 +58,7 @@ Deleting one cron would have fixed today's failure and left the machine one hand
 **The job now fails fast.** Before starting Supabase, the job pulls each required image with a short timeout:
 
 ```bash
-PREFLIGHT_TIMEOUT=60
+PREFLIGHT_TIMEOUT=60   # seconds, per image
 required_images=(
   "public.ecr.aws/supabase/postgres:17.6.1.106"
   "public.ecr.aws/supabase/gotrue:v2.184.0"
@@ -66,7 +66,7 @@ required_images=(
 )
 
 for image in "${required_images[@]}"; do
-  if ! timeout "$PREFLIGHT_TIMEOUT" docker pull "$image" >/dev/null 2>&1; then
+  if ! timeout "$PREFLIGHT_TIMEOUT" docker pull "$image" >/dev/null; then
     echo "Preflight failed for $image: runner needs ops attention"
     echo "Likely cause: containerd ingest race. See the CI troubleshooting table."
     exit 1
@@ -74,11 +74,12 @@ for image in "${required_images[@]}"; do
 done
 ```
 
-If I am wrong about the cause, or something else deletes layers in future, the job fails in about a minute and names the likely cause. Before, it hung for 25 minutes with an error that said nothing.
+If I am wrong about the cause, or something else deletes layers before the preflight reaches them, the job fails within a minute of the first image that hangs and names the likely cause. Docker's own error text stays in the job log, because I only silence stdout. Before, it hung for 25 minutes with an error that said nothing.
 
 ## Limits
 
-- **The preflight does not prevent the race.** It only turns a 25-minute hang into a 60-second failure. If the cause is something other than prune jobs, the preflight still fails and tells you the wrong likely cause.
+- **The preflight does not prevent the race.** It only turns a 25-minute hang into a short failure. The timeout is per image, so with six images the worst case is a few minutes, not one. If the cause is something other than prune jobs, the preflight still fails and the hint in the message points at the wrong thing.
+- **It only covers deletions that happen before it runs.** If something deletes layers after the preflight succeeds, Supabase pulls them again outside the timeout, and that pull can hang the way the original did.
 - **It adds a pull to every run.** On a warm runner the images are already there and this is quick. On a cold runner it adds time before the real work starts.
 - **The versions in the snippet are pinned to what we used then.** Pin your own image tags before copying it.
 - **This is one runner.** The fix assumes a single machine with a human who can SSH in. I would expect a fleet of ephemeral runners to avoid this entirely, because nothing would be pruning shared state.

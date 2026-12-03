@@ -3,7 +3,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {{- range .Data.Pages }}
     {{- $visible := 0 }}
-    {{- if eq .Kind "term" }}{{ range .Pages }}{{ if not (strings.Contains (.Params.robots | default "") "noindex") }}{{ $visible = add $visible 1 }}{{ end }}{{ end }}{{ end }}
+    {{- if eq .Kind "term" }}{{ range .Pages }}{{ if and (not (strings.Contains (.Params.robots | default "") "noindex")) (not .Params.password_hash) (ne .Section "private") }}{{ $visible = add $visible 1 }}{{ end }}{{ end }}{{ end }}
     {{- $noindex := or (eq .Section "private") (eq .Kind "taxonomy") (and (eq .Kind "term") (lt $visible 2)) (strings.Contains (.Params.robots | default "") "noindex") .Params.password_hash }}
     {{- if and .Permalink (not $noindex) }}
   <url>

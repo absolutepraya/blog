@@ -26,7 +26,7 @@ The UI hid the direct buttons from staff, which is why nobody noticed. Anyone wi
 
 ## First Idea: Gate the Router
 
-The obvious fix is a `require_admin` dependency on the two routes. I did not do it, because of how approvals execute. When an admin approves a staff request, an executor calls the same service method the route calls. A router-level gate would either reject the executor's call or force the executor to bypass the router. Neither is good.
+The obvious fix is a `require_admin` dependency on the two routes. It would have closed the two holes, but I put the check in the service instead, for two reasons. First, the rule for editing an invoice depends on the payload: staff may still fix a description, but not change an amount or due date, and a route-level admin check would block all of it. Second, the approval executor does not go through the routes at all. It calls the same service methods directly, so a route dependency never sees it, and the rule would only hold for whichever callers happen to come in through HTTP.
 
 So the check went into the service, with the caller's role passed in as a keyword-only argument:
 
@@ -85,7 +85,7 @@ I changed the three to sign in as an admin, which is what the names always claim
 
 ## What I Do Differently Now
 
-- **Put the role in the test name.** `test_admin_can_cancel_invoice` and `test_staff_cannot_cancel_invoice` cannot both pass by accident. `test_cancel_invoice_returns_200` can.
+- **Put the role in the test name, then make the test earn it.** `test_admin_can_cancel_invoice` and `test_staff_cannot_cancel_invoice` say what they claim, and `test_cancel_invoice_returns_200` does not. A name is not proof, though. The staff test should assert the specific rejection message, as the one above does, because a bare 403 can also come from a bad token. And the fixture has to really hold the role the name says.
 - **Write a test that contradicts the bug, even when the fix is obvious.** I knew the two-line fix before I wrote the red test. Writing the test first cost about ten minutes and found the three liars, which I would not have found otherwise.
 - **Keep the refactor in its own commit.** After both fixes, two routes had the same `except PermissionError` block. I extracted a small helper that returns the 403 in a separate commit with no behavior change, so it can be reverted without touching the security fix.
 
