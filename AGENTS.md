@@ -6,7 +6,8 @@ Hugo static site with Solarized theme (light/dark), Mermaid diagram support, dep
 
 ```
 content/posts/       — Blog posts (Markdown)
-content/ppl/         — PPL course blogs (part-a/, part-b/, part-c/)
+content/ppl/         — PPL course blogs (part-a/, part-b/, part-c/). Every page is noindex via a cascade in ppl/_index.md;
+                       part-b/ and part-c/ are also unlisted (build.list: never), reachable only by URL
 content/private/     — Password-protected posts (client-side SHA-256 gate)
 content/about.md     — About page
 notes/               — Scratch notes for drafting posts (gitignored, not rendered)
