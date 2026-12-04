@@ -75,7 +75,7 @@ Post content here in standard Markdown.
 | `title` | Yes | Post title |
 | `date` | Yes | Publish date (YYYY-MM-DD) |
 | `description` | Yes | Short summary for meta tags and previews |
-| `tagline` | Yes | One line under the title on the homepage, under 80 characters so it never truncates on desktop. Keep it short and specific; the longer `description` stays for SEO. The build warns when a post has none and falls back to `description` |
+| `tagline` | Yes | One line under the title on the homepage, 80 characters at most so it never truncates on desktop. Keep it short and specific; the longer `description` stays for SEO. A missing or longer tagline fails the production build (`npm run build`, `npm run check` and CI); `hugo server` only warns and falls back to `description` |
 | `tags` | No | Array of tag strings |
 | `toc` | No | Side outline (default: `true`). Set `false` to hide the left-side TOC on desktop |
 | `numbered_headings` | No | Set `true` to auto-number `h2`/`h3` headings (`1.`, `1.1.`, ...) in body and side outline |
@@ -109,7 +109,7 @@ Use `social_image` only when a post needs an intentional custom preview image. T
 
 ## SEO and AEO
 
-Technical SEO lives in the templates, so a new post needs only a good `title`, `description` (150 to 160 characters, answer-first) and optional `seo_title`.
+Technical SEO lives in the templates, so a new post needs only a good `title`, `description` (150 to 160 characters, answer-first), `tagline` (80 characters at most, shown on the homepage) and optional `seo_title`.
 
 - **Title tag** (`baseof.html`): `seo_title` or `title`, plus ` | Daffa Abhipraya` only while the result stays under about 62 characters. The home title is `params.homeTitle`.
 - **One H1 per page**: the `~/abhipraya` wordmark (`partials/site-brand.html`) is the H1 only on the home page. List, tag and post pages use their own title as the single H1.
@@ -375,10 +375,11 @@ The former Vercel project, configuration, and Git integration were intentionally
 `main` only takes pull requests, so a new post follows this flow:
 
 1. Branch from the current remote main: `git switch -c <branch> origin/main`.
-2. Commit the post and its images. The pre-commit hook adds the WebP copies to the same commit. Use a capitalized imperative commit message (see below), and push with `git push -u origin <branch>`.
-3. Open a real (non-draft) PR. Describe the problem the post solves, then the post, and end with the model and harness that wrote it.
-4. Wait for `Verify` and for CodeRabbit. Treat each CodeRabbit comment as a claim: check it against the post, the code it links, and the running system, fix the valid ones, and reply with the commit SHA before resolving the thread. A comment about a linked gist means fixing the gist, not only the post. Reply text must avoid double quotes if it goes through the review helper script.
-5. Squash merge (`gh pr merge --squash --delete-branch`) once `Verify` passes and no thread is open, then confirm the production deploy on `main` finished and the live URL returns 200.
+2. Check the front matter: a `description` of 150 to 160 characters and a `tagline` of 80 characters or fewer. The tagline is the homepage line, so make it say what the post is about, not restate the title. `npm run check` fails without one.
+3. Commit the post and its images. The pre-commit hook adds the WebP copies to the same commit. Use a capitalized imperative commit message (see below), and push with `git push -u origin <branch>`.
+4. Open a real (non-draft) PR. Describe the problem the post solves, then the post, and end with the model and harness that wrote it.
+5. Wait for `Verify` and for CodeRabbit. Treat each CodeRabbit comment as a claim: check it against the post, the code it links, and the running system, fix the valid ones, and reply with the commit SHA before resolving the thread. A comment about a linked gist means fixing the gist, not only the post. Reply text must avoid double quotes if it goes through the review helper script.
+6. Squash merge (`gh pr merge --squash --delete-branch`) once `Verify` passes and no thread is open, then confirm the production deploy on `main` finished and the live URL returns 200.
 
 ## Commit Messages
 
