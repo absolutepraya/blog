@@ -1,7 +1,8 @@
 ---
 title: "Four Review Findings the Diff Could Not Show Me"
 seo_title: "Code Review Bugs a Diff Hides: Signed URLs, RLS, Row Caps"
-date: 2026-12-03
+date: 2026-04-29
+lastmod: 2026-12-03
 description: "Four bugs I caught in code review that looked correct in the diff: an expiring signed URL, advisory RLS, a silent 1,000-row cap, and files outside the diff."
 tags: ["code-review", "supabase", "security", "testing"]
 toc: true

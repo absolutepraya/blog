@@ -1,7 +1,8 @@
 ---
 title: "Three Tests Passed Because of the Bug"
 seo_title: "Tests That Pass for the Wrong Reason: An RBAC Bypass Story"
-date: 2026-12-03
+date: 2026-05-20
+lastmod: 2026-12-03
 description: "Closing an RBAC bypass test-first exposed three existing tests that were green only because the bug existed. How to spot tests that pin the wrong role."
 tags: ["testing", "tdd", "security", "fastapi", "rbac"]
 toc: true
