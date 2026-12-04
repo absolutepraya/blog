@@ -3,6 +3,7 @@ title: "I Text My Agent a Movie Name and It Shows Up in Jellyfin"
 seo_title: "Automate Jellyfin Downloads With an AI Agent and qBittorrent"
 date: 2026-11-12
 description: "Wire an AI agent, qBittorrent and Jellyfin together so asking for a movie or season is the only step: subtitles fetched, progress synced. Scripts included."
+tagline: "An agent that fetches movies into Jellyfin, subtitles included."
 tags: ["jellyfin", "qbittorrent", "self-hosted", "ai", "hermes-agent", "vps", "docker", "automation"]
 toc: true
 numbered_headings: true

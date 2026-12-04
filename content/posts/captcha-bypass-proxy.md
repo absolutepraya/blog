@@ -4,6 +4,7 @@ seo_title: "Avoid Captchas in Headless Chromium With a Mobile Proxy"
 date: 2026-06-28
 lastmod: 2026-12-03
 description: "Route a headless browser through a mobile-carrier proxy so anti-bot systems never throw a captcha. The setup, why it works, and how to wire it into a crawler."
+tagline: "A mobile-carrier proxy so anti-bot systems never show a captcha."
 tags: ["self-hosting", "proxies", "anti-bot", "web-scraping", "karakeep"]
 toc: true
 ---

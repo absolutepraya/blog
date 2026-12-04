@@ -4,6 +4,7 @@ seo_title: "Hermes Agent on a VPS: Setup, Personality, and Cron Jobs"
 date: 2026-05-10
 lastmod: 2026-12-03
 description: "Set up a Hermes Agent on a VPS: how Yanto replaced always-on Claude Code sessions, plus the rules for giving an agent a personality and scheduled jobs."
+tagline: "How Yanto, a Hermes agent on my VPS, replaced my always-on sessions."
 tags: ["ai", "hermes-agent", "personal-assistant", "vps", "self-hosted", "telegram", "discord", "whatsapp"]
 toc: true
 numbered_headings: true

@@ -14,7 +14,7 @@
     "generate:social-cards": "node scripts/generate-social-cards.mjs",
     "test:social-cards": "node --test tests/social-card-media.test.mjs",
     "smoke:deployment": "node scripts/smoke-cloudflare-deployment.mjs",
-    "test:markdown": "node --test tests/markdown-negotiation.test.mjs",
+    "test:markdown": "node --test tests/markdown-negotiation.test.mjs tests/redirects.test.mjs",
     "test:feed": "node --test tests/portfolio-feed.test.mjs",
     "test:mermaid": "node --test tests/check-mermaid.test.mjs tests/mermaid-sketch.test.mjs"
   },

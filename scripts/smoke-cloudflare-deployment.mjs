@@ -112,6 +112,10 @@ for (let attempt = 1; attempt < deploymentAttempts && ![301, 302, 307, 308].incl
 assert([301, 302, 307, 308].includes(aboutRedirect.status), `/about returned ${aboutRedirect.status}, expected a redirect`);
 assert(new URL(aboutRedirect.headers.get('location'), baseUrl).pathname === '/about/', '/about does not redirect to /about/');
 
+const postsRedirect = await request('/posts/');
+assert(postsRedirect.status === 301, `/posts/ returned ${postsRedirect.status}, expected 301`);
+assert(new URL(postsRedirect.headers.get('location'), baseUrl).pathname === '/', '/posts/ does not redirect to /');
+
 const about = await assertResponse('/about/', 200, 'text/html');
 const post = await assertResponse('/posts/agents-dev-setup-on-macbook/', 200, 'text/html');
 assert((await about.text()).includes('rel=canonical href=https://blog.abhipraya.dev/about/'), 'About canonical URL is incorrect');

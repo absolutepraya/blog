@@ -60,6 +60,7 @@ Create a new `.md` file in `content/posts/`:
 title: "Post Title"
 date: 2026-03-15
 description: "Brief description for SEO and post list."
+tagline: "One short line for the homepage list."
 tags: ["tag1", "tag2"]
 toc: true
 ---
@@ -74,12 +75,13 @@ Post content here in standard Markdown.
 | `title` | Yes | Post title |
 | `date` | Yes | Publish date (YYYY-MM-DD) |
 | `description` | Yes | Short summary for meta tags and previews |
+| `tagline` | Yes | One line under the title on the homepage, under 80 characters so it never truncates on desktop. Keep it short and specific; the longer `description` stays for SEO. The build warns when a post has none and falls back to `description` |
 | `tags` | No | Array of tag strings |
 | `toc` | No | Side outline (default: `true`). Set `false` to hide the left-side TOC on desktop |
 | `numbered_headings` | No | Set `true` to auto-number `h2`/`h3` headings (`1.`, `1.1.`, ...) in body and side outline |
 | `math` | No | Set `true` to enable LaTeX math rendering via KaTeX |
 | `seo_title` | No | Search-result `<title>` when it should differ from the voice-driven H1. Social cards and the H1 keep `title`. Aim for 50 to 60 characters with the query phrase first |
-| `robots` | No | Set `"noindex, follow"` to keep a page out of the index and the sitemap (used on `/posts/`) |
+| `robots` | No | Set `"noindex, follow"` to keep a page out of the index and the sitemap (used on the `/posts/` section page) |
 | `draft` | No | Set `true` to hide from production builds |
 | `password_hash` | No | SHA-256 hex digest of post password. Shows a client-side password prompt; cached in localStorage per post slug |
 | `social_image` | No | Absolute URL or site-relative image path that replaces the generated social preview card for this page |
@@ -360,6 +362,7 @@ A request with `Accept: text/markdown` gets a Markdown version of the page, with
 - Hugo emits an `index.md` next to every page through the `Markdown` output format in `hugo.toml`. `layouts/_default/single.md` builds it from the page's raw Markdown: front matter fields become a short header, `figure` shortcodes become Markdown images, `ref` shortcodes become absolute links, and any other shortcode is dropped. Add a rule to `single.md` when a post uses a new shortcode.
 - Password-protected posts (`password_hash`) emit only a stub, so their body never appears as plain Markdown.
 - `worker/index.js` runs first for page routes (`run_worker_first` in `wrangler.jsonc` skips `/css`, `/js`, `/fonts`, `/images` and `/social`) and maps `/posts/x/` to `/posts/x/index.md`. The matching logic lives in `worker/negotiate.js` and is covered by `npm run test:markdown`.
+- The Worker also sends `/posts/` (Hugo's automatic section list) to `/` with a 301, because the home page already lists every post and the nav links there. The rules live in `worker/redirects.js`, covered by `npm run test:markdown`, and the smoke test checks the redirect.
 - Worker requests count against the free plan's 100,000 daily invocations, which is far above this site's traffic.
 - `scripts/smoke-cloudflare-deployment.mjs` checks the negotiation on every preview and production deploy.
 
