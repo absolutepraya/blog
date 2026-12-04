@@ -9,12 +9,13 @@
 </section>
 
 <section class="home">
-    <ul class="post-list">
+    <ul class="post-list post-list-described">
         {{ $pages := where .Site.RegularPages "Type" "in" .Site.Params.mainSections }}
         {{ range (where $pages "Params.hidden" "ne" true).ByDate.Reverse }}
         <li>
             <div class="post-title-container">
                 <a href="{{ .Permalink }}" class="post-title-link">{{ .Title }}</a>
+                {{ with .Description }}<p class="post-list-desc">{{ . }}</p>{{ end }}
                 {{ if and .Site.Params.showTagsOnHomepage .Params.tags }}
                 <div class="post-list-tags">
                     {{ range .Params.tags }}
