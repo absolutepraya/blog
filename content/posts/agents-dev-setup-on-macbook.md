@@ -4,6 +4,7 @@ seo_title: "Share Skills and MCP Config Across Claude Code and Codex"
 date: 2026-03-13
 lastmod: 2026-10-18
 description: "Keep instructions, skills, and MCP tools in one folder that Claude Code, Codex, and any future agent read, so switching tools never resets your workflow."
+tagline: "One folder of instructions, skills, and tools that every coding agent reads."
 tags: ["ai", "developer-tools", "workflow", "claude-code", "codex", "skills"]
 toc: true
 numbered_headings: true

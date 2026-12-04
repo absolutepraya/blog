@@ -4,6 +4,7 @@ seo_title: "pnpm minimumReleaseAge: A One-Day Cooldown for npm Installs"
 date: 2026-05-13
 lastmod: 2026-12-04
 description: "Our app used TanStack the day its npm packages were compromised. Why I added a one-day install cooldown, what pinning buys, and where pnpm 11 moved the setting."
+tagline: "A one-day install cooldown and pinned versions after a supply-chain attack."
 tags: ["security", "supply-chain", "pnpm", "npm", "javascript"]
 toc: true
 numbered_headings: true

@@ -1,9 +1,15 @@
 import { estimateTokens, markdownAssetPath, prefersMarkdown } from './negotiate.js';
+import { redirectPath } from './redirects.js';
 
 // Serves the static Hugo build and answers "Accept: text/markdown" with the matching generated index.md.
 export default {
   async fetch(request, env) {
     const readOnly = request.method === 'GET' || request.method === 'HEAD';
+
+    if (readOnly) {
+      const target = redirectPath(new URL(request.url).pathname);
+      if (target) return Response.redirect(new URL(target, request.url).toString(), 301);
+    }
 
     if (readOnly && prefersMarkdown(request.headers.get('accept'))) {
       const assetPath = markdownAssetPath(new URL(request.url).pathname);

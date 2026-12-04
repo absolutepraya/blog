@@ -15,7 +15,8 @@
         <li>
             <div class="post-title-container">
                 <a href="{{ .Permalink }}" class="post-title-link">{{ .Title }}</a>
-                {{ with .Description }}<p class="post-list-desc">{{ . }}</p>{{ end }}
+                {{- if not .Params.tagline }}{{ warnf "%s has no tagline; the homepage shows its full description" .File.Path }}{{ end }}
+                {{ with .Params.tagline | default .Description }}<p class="post-list-desc">{{ . }}</p>{{ end }}
                 {{ if and .Site.Params.showTagsOnHomepage .Params.tags }}
                 <div class="post-list-tags">
                     {{ range .Params.tags }}

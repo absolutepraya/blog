@@ -4,6 +4,7 @@ seo_title: "Code From an iPhone With Blink Shell, Mosh, and Tailscale"
 date: 2026-05-11
 lastmod: 2026-10-18
 description: "Steer coding agents on a remote box from an iPhone with Blink Shell, Mosh, Tailscale, tmux, and voice, plus how to get back in after a tailnet lockout."
+tagline: "Steering coding agents on a remote box from my phone."
 tags: ["ai", "developer-tools", "workflow", "iphone", "blink-shell", "mobile"]
 toc: true
 numbered_headings: true
