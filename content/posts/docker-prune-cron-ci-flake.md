@@ -1,7 +1,8 @@
 ---
 title: "A 25-Minute CI Flake and the Two Cron Jobs Behind It"
 seo_title: "Docker 'failed commit on ref' in CI: Cron Prunes on the Runner"
-date: 2026-12-03
+date: 2026-04-29
+lastmod: 2026-12-03
 description: "A CI job looped for 25 minutes on 'failed commit on ref: no such file or directory'. Two Docker prune crons on the runner were my suspects. How I found them."
 tags: ["ci", "docker", "debugging", "devops", "supabase"]
 toc: true
