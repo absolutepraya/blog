@@ -27,7 +27,7 @@ test('portfolio feed selects public posts and matches their OG images', async ()
       ['private/secret', '2026-01-08', ''],
     ];
     for (const [slug, date, extra] of fixtures) {
-      await writeFile(join(content, `${slug}.md`), `---\ntitle: "${slug}"\ndate: ${date}\ndescription: 'A "quoted" summary & more.'\n${extra}\n---\nArticle body.\n`);
+      await writeFile(join(content, `${slug}.md`), `---\ntitle: "${slug}"\ndate: ${date}\ndescription: 'A "quoted" summary & more.'\ntagline: "A short line."\n${extra}\n---\nArticle body.\n`);
     }
     execFileSync('hugo', ['--buildDrafts', '--buildFuture', '--contentDir', content, '--destination', output], { stdio: 'pipe' });
     const { posts } = JSON.parse(await readFile(join(output, 'feed.json'), 'utf8'));
